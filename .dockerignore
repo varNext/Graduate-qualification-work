@@ -1,0 +1,21 @@
+# .dockerignore
+.env
+.venv
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+logs/
+data/
+.git
+.gitignore
+README.md
+*.sqlite3
+*.db
+*.log
