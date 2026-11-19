@@ -8,9 +8,9 @@ if __name__ == "__main__":
     print(f"Docs: http://localhost:{settings.PORT}/docs")
     print("Press Ctrl+C to stop\n")
 
-    # Проверяем тип settings
+
     if isinstance(settings, dict):
-        # Если settings - словарь
+
         uvicorn.run(
             "main:app",
             host=settings["HOST"],
@@ -19,7 +19,7 @@ if __name__ == "__main__":
             log_level=settings["LOG_LEVEL"].lower()
         )
     else:
-        # Если settings - объект
+
         uvicorn.run(
             "main:app",
             host=settings.HOST,
