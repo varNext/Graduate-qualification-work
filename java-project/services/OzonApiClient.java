@@ -1,10 +1,11 @@
-package com.example.demo.services; // Убедитесь, что пакет совпадает с вашим
+package com.example.demo.services;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -12,21 +13,22 @@ import java.util.Map;
 public class OzonApiClient {
 
     private static final String BASE_URL = "https://api-seller.ozon.ru";
+    private static final DateTimeFormatter DATE_FMT = DateTimeFormatter.ISO_LOCAL_DATE;
+
     private final RestClient restClient;
 
-    @Autowired
     public OzonApiClient(RestClient.Builder builder) {
         this.restClient = builder.baseUrl(BASE_URL).build();
     }
 
     public Map<String, Object> getFboPostings(
             String clientId, String apiKey,
-            String periodFrom, String periodTo,
+            LocalDate periodFrom, LocalDate periodTo,
             String statusFilter, int offset, int limit) {
 
         Map<String, Object> filter = new HashMap<>();
-        filter.put("since", periodFrom);
-        filter.put("to", periodTo);
+        filter.put("since", periodFrom.format(DATE_FMT));
+        filter.put("to", periodTo.format(DATE_FMT));
         if (statusFilter != null && !statusFilter.isBlank()) {
             filter.put("status", statusFilter);
         }
@@ -52,7 +54,5 @@ public class OzonApiClient {
                 .header("Content-Type", "application/json")
                 .body(payload)
                 .retrieve()
-                .body(new ParameterizedTypeReference<>() {
-                });
-    }
-}
+                .body(new ParameterizedTypeReference<Map<String, Object>>() {});
+}}

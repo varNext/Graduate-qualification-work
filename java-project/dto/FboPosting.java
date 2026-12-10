@@ -1,17 +1,14 @@
 package com.example.demo.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import lombok.Data;
 
 import java.util.Map;
 
-@Data
-public class FboPosting {
-    @JsonProperty("posting_number")
-    private String postingNumber;
-
-    private String status;
-
-    @JsonProperty("customer")
-    private Map<String, Object> customer;
-}
+//переписала на record
+@JsonIgnoreProperties(ignoreUnknown = true)
+public record FboPosting(
+        @JsonProperty("posting_number") String postingNumber,
+        String status,
+        Map<String, Object> customer
+) {}

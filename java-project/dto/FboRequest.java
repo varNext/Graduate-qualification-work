@@ -1,17 +1,20 @@
 package com.example.demo.dto;
 
-import jakarta.validation.constraints.NotBlank;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 
+import java.time.LocalDate;
+
+
 public record FboRequest(
-        @NotBlank(message = "Начало периода")
-        @Pattern(regexp = "^\\d{4}-\\d{2}-\\d{2}.*", message = "Неверный формат даты")
-        String periodFrom,
+        @NotNull(message = "Начало периода обязательно")
+        @JsonFormat(pattern = "yyyy-MM-dd")
+        LocalDate periodFrom,
 
-        @NotBlank(message = "Конец периода")
-        @Pattern(regexp = "^\\d{4}-\\d{2}-\\d{2}.*", message = "Неверный формат даты")
-        String periodTo,
+        @NotNull(message = "Конец периода обязателен")
+        @JsonFormat(pattern = "yyyy-MM-dd")
+        LocalDate periodTo,
 
-        String statusFilter
-) {
-}
+        FboStatus statusFilter
+) {}
